@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MINED</title>
+<meta name="description" content="Every coin launched on MINED and the block it was mined into.">
+<meta name="theme-color" content="#0B0A09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="MINED">
+<meta property="og:description" content="Every coin launched on MINED and the block it was mined into.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/mined.css?v=3">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MINED home"><span data-mark></span>MINED</a>
+    <nav class="links" aria-label="Main"><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a></nav>
+    <div class="navr"><span class="chip" data-live-chip><span class="pulse off"></span>SHRINCSnet</span><a class="btn pri sm" href="/launch"><span class="shine"></span>Launch a coin</a><button class="burger" aria-label="Menu" aria-expanded="false"><i></i></button></div>
+  </div>
+  <div class="sheet"><a href="/launch">Launch <span class="or">→</span></a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a><span class="chip" data-live-chip><span class="pulse off"></span>SHRINCSnet</span><a class="btn pri" href="/launch">Launch a coin</a></div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <p class="eyebrow"><b>COINS</b> launched on MINED</p>
+    <div class="grid2" style="align-items:end"><h1 class="ph1 split">Every coin,<br><span class="or">its own block.</span></h1><p class="lead rv" style="margin:0">Coins appear here the moment their launch confirms on Solana. Their status follows the painter live: queued, funded, in the mempool, mined.</p></div>
+    <div class="opts rv" style="margin-top:36px"><div class="seg" id="filter"><button class="on" data-f="all">All</button><button data-f="mined">Mined</button><button data-f="live">In progress</button></div><span class="note" id="cstats"></span></div>
+    <div class="coins" id="all"></div>
+  </div>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="/" style="font-size:14px"><span data-mark style="width:22px;height:22px;display:block"></span>MINED</a><p style="margin:14px 0 0;max-width:52ch">SHRINCSnet is a test network: its coins have no value and it may be reset. pump.fun coins are real and risky. Nothing here is financial advice.</p></div>
+    <nav><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a><a href="https://mempool.shrincsnet.com" rel="noopener" target="_blank">Explorer ↗</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/plan.js?v=3"></script>
+<script src="/assets/js/core.js?v=3"></script>
+<script src="/assets/js/coins.js?v=3"></script>
+</body>
+</html>

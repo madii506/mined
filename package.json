@@ -1,0 +1,8 @@
+{
+  "name": "mined",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MINED: launch a coin on pump.fun and get its logo mined into its own SHRINCSnet block.",
+  "engines": { "node": "22.x" },
+  "dependencies": { "@vercel/blob": "2.8.2" }
+}

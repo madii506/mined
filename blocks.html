@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MINED</title>
+<meta name="description" content="SHRINCSnet, live: every block drawn exactly like the explorer draws it.">
+<meta name="theme-color" content="#0B0A09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="MINED">
+<meta property="og:description" content="SHRINCSnet, live: every block drawn exactly like the explorer draws it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/mined.css?v=3">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MINED home"><span data-mark></span>MINED</a>
+    <nav class="links" aria-label="Main"><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a></nav>
+    <div class="navr"><span class="chip" data-live-chip><span class="pulse off"></span>SHRINCSnet</span><a class="btn pri sm" href="/launch"><span class="shine"></span>Launch a coin</a><button class="burger" aria-label="Menu" aria-expanded="false"><i></i></button></div>
+  </div>
+  <div class="sheet"><a href="/launch">Launch <span class="or">→</span></a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a><span class="chip" data-live-chip><span class="pulse off"></span>SHRINCSnet</span><a class="btn pri" href="/launch">Launch a coin</a></div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <p class="eyebrow"><b>BLOCKS</b> SHRINCSnet, live</p>
+    <div class="grid2" style="align-items:end"><h1 class="ph1 split">Every block,<br><span class="or">square by square.</span></h1><p class="lead rv" style="margin:0">Read straight from the public SHRINCSnet explorer and drawn with its own rules. Pick a block, hover a square, click it to open the transaction.</p></div>
+    <div class="ex">
+      <div class="rv">
+        <div class="screen"><div class="bar"><i></i><i></i><i></i><span id="exTitle" style="margin-left:0">Loading…</span><span id="exMeta"></span></div><canvas id="exc" aria-label="Selected block"></canvas></div>
+        <div class="readout" id="exRead" style="margin-top:12px">Hover a square.</div>
+      </div>
+      <div class="rv d1">
+        <div class="clock" style="position:relative;top:0;margin-bottom:14px;padding:18px"><svg viewBox="0 0 200 200" style="width:120px;height:120px;margin:0 auto"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,240,220,.08)" stroke-width="12"/><circle id="ring" cx="100" cy="100" r="88" fill="none" stroke="#F7931A" stroke-width="12" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553" transform="rotate(-90 100 100)"/></svg><div class="t" id="clockT" style="font-size:30px;margin-top:-80px;height:80px">—<small>next block</small></div></div>
+        <div class="blist" id="blist"><div class="ph">Reading SHRINCSnet…</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="/" style="font-size:14px"><span data-mark style="width:22px;height:22px;display:block"></span>MINED</a><p style="margin:14px 0 0;max-width:52ch">SHRINCSnet is a test network: its coins have no value and it may be reset. pump.fun coins are real and risky. Nothing here is financial advice.</p></div>
+    <nav><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a><a href="https://mempool.shrincsnet.com" rel="noopener" target="_blank">Explorer ↗</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/plan.js?v=3"></script>
+<script src="/assets/js/core.js?v=3"></script>
+<script src="/assets/js/blocks.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MINED</title>
+<meta name="description" content="How MINED paints a coin logo into a post-quantum Bitcoin block on SHRINCSnet.">
+<meta name="theme-color" content="#0B0A09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="MINED">
+<meta property="og:description" content="How MINED paints a coin logo into a post-quantum Bitcoin block on SHRINCSnet.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/mined.css?v=3">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MINED home"><span data-mark></span>MINED</a>
+    <nav class="links" aria-label="Main"><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a></nav>
+    <div class="navr"><span class="chip" data-live-chip><span class="pulse off"></span>SHRINCSnet</span><a class="btn pri sm" href="/launch"><span class="shine"></span>Launch a coin</a><button class="burger" aria-label="Menu" aria-expanded="false"><i></i></button></div>
+  </div>
+  <div class="sheet"><a href="/launch">Launch <span class="or">→</span></a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a><span class="chip" data-live-chip><span class="pulse off"></span>SHRINCSnet</span><a class="btn pri" href="/launch">Launch a coin</a></div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <p class="eyebrow"><b>DOCS</b> how MINED works</p>
+    <h1 class="ph1 split">How a logo<br><span class="or">becomes a block.</span></h1>
+    <p class="lead rv">Everything MINED does, in order, with the numbers it uses. Read it once and you can check every painting yourself on the explorer.</p>
+    <div class="docs">
+      <nav class="toc rv" aria-label="On this page"><a href="#what">What MINED is</a><a href="#launch">The launch</a><a href="#draw">How the explorer draws</a><a href="#bands">Rows and bands</a><a href="#txs">The four kinds of transaction</a><a href="#order">Getting the order right</a><a href="#time">Timing</a><a href="#cost">Cost and the faucet</a><a href="#keys">Keys</a><a href="#check">Check a painting yourself</a><a href="#not">What it is not</a><a href="#credits">Credits</a></nav>
+      <article class="prose">
+        <h2 id="what">What MINED is</h2>
+        <p>MINED is a pump.fun launchpad with one extra step: every coin launched here gets its logo painted into a Bitcoin block on <b>SHRINCSnet</b>, a public test network that runs the SHRINCS post-quantum signature proposal and P2MR outputs.</p>
+        <p>The coin is real and lives on Solana mainnet. The painting is real too, on a test network whose coins have no value. Each coin's page links to its block on <a href="https://mempool.shrincsnet.com" target="_blank" rel="noopener">mempool.shrincsnet.com</a>.</p>
+
+        <h2 id="launch">The launch</h2>
+        <ol>
+          <li>You upload a logo. Your browser shrinks it to 21 × 21 squares and maps each square to one of the explorer's fee colours. You can repaint any square.</li>
+          <li>Your browser makes a fresh mint keypair. MINED stores the coin's details and serves its metadata (name, ticker, logo, links) from its own address.</li>
+          <li>PumpPortal builds the pump.fun create transaction with you as creator. Your browser checks that your wallet pays it and that it calls pump.fun, signs it with the new mint key, and your wallet signs and sends it.</li>
+          <li>MINED reads the transaction back from Solana, checks it created that mint through pump.fun, and puts the coin in the painter's queue.</li>
+        </ol>
+        <p class="callout">MINED never sees your wallet's keys and never holds your SOL. The only thing you sign is the pump.fun launch.</p>
+
+        <h2 id="draw">How the explorer draws a block</h2>
+        <p>The SHRINCSnet explorer (mempool v3.3.2) lays a block's transactions on a grid <b>86 units wide</b>, in the block's own order, coinbase first. Each transaction is a square: its side comes from its virtual size, <span class="mono">clamp(round(√(1.1 · vsize / 140.671)), 1, 86)</span>. A square goes in the lowest row with room, then the leftmost free spot. Its colour is its own fee rate, <span class="mono">fee ÷ vsize</span>, looked up in 39 fixed levels from dark green to magenta.</p>
+        <div class="levels" id="levels" aria-label="The 39 colour levels"></div>
+
+        <h2 id="bands">Rows and bands</h2>
+        <p>A pixel is 1,604.5 vB, a 4 × 4 square. Twenty-one of them fill 84 of the 86 units, so each picture row is a band four units tall with one free unit on each side. The coinbase takes the bottom-left cell of the first band, so every later band starts with a small <b>lead</b> transaction in the same cell. Six <b>fillers</b> and the <b>child</b> then fill the band's side columns, and the next band starts clean. Twenty-one bands make 84 of the 86 rows.</p>
+        <div class="screen" style="max-width:720px"><div class="bar"><i></i><i></i><i></i>one band, as the explorer places it</div><canvas id="band" style="aspect-ratio:86/6"></canvas></div>
+
+        <h2 id="txs">The four kinds of transaction</h2>
+        <table class="tbl">
+          <thead><tr><th>Kind</th><th>Size</th><th>Signed with</th><th>Pays</th></tr></thead>
+          <tbody>
+            <tr><td>Pixel × 21</td><td>1,604.5 vB · 4 × 4</td><td>stateless SHRINCS (5,777 bytes)</td><td>the fee rate of its colour; carries the coin's mint in a 32-byte OP_RETURN</td></tr>
+            <tr><td>Lead × 1</td><td>262.25 vB · 1 × 1</td><td>stateful SHRINCS</td><td>under 1 sat/vB (dark green)</td></tr>
+            <tr><td>Filler × 6</td><td>262.25 vB · 1 × 1</td><td>stateful SHRINCS</td><td>under 1 sat/vB, unless the child needs help with the lift</td></tr>
+            <tr><td>Child × 1</td><td>262.25 vB · 1 × 1</td><td>stateful SHRINCS</td><td>the lift: whatever brings the whole row to its row rate</td></tr>
+          </tbody>
+        </table>
+        <p>Each row spends one output of a funding transaction and chains through its transactions in this order. Every transaction in a painting is signed with SHRINCS: 441 pixels and 167 frame transactions, 608 in all.</p>
+
+        <h2 id="order">Getting the order right</h2>
+        <p>The explorer takes position from block order, but miners order a block by fee rate. SHRINCSnet runs Bitcoin Core's cluster mempool, which builds a block chunk by chunk. A row's chain is one chunk when no beginning of it pays more per vbyte than the whole row, so MINED sets each row's rate <b>R</b> above its most expensive beginning, and the child pays the difference. Rows get R, R − 0.05, R − 0.10 … so they land bottom row first, and inside a chunk the chain keeps its order: left to right.</p>
+        <p>R also sits above 32 sat/vB, above the other 21 × 21 painters seen on SHRINCSnet, and above anything waiting in the mempool when the painting goes out.</p>
+
+        <h2 id="time">Timing</h2>
+        <p>SHRINCSnet makes a block every 150 seconds. The painter claims faucet coins if it needs them, funds the coin's 21 row wallets in one transaction, and waits for that to confirm (a row cannot start while its funding is unconfirmed, or all 21 rows would form one oversized cluster). It then signs all 608 transactions and sends them right after a block, when the mempool is empty, so the next block is the painting. It checks that block and records whether every square landed in place.</p>
+
+        <h2 id="cost">Cost and the faucet</h2>
+        <p>A painting costs about 0.25 to 0.45 test BTC in fees, mostly the row rate times about 751 kvB. Bright colours at the start of a row raise its rate, which is why MINED tones keeps backgrounds dark green. The painter's test coins come from the public <a href="https://faucet.shrincsnet.com" target="_blank" rel="noopener">SHRINCSnet faucet</a>, which gives up to 1 test BTC per request, one request per 15 minutes per address, and at most 5 per day per IP. If the painter runs low, coins wait in the queue and their pages say so.</p>
+
+        <h2 id="keys">Keys</h2>
+        <p>Painter keys exist only in the server's signer, derived from a secret seed. The painter's own wallet signs statelessly, so it keeps no state. Each row of each painting gets its own key, made from the seed, the coin, the attempt and the row; its eight stateful leaves are used once each, in a fixed order, for a fixed set of messages, so signing a row again gives the same bytes and never reuses a leaf for a different message.</p>
+
+        <h2 id="check">Check a painting yourself</h2>
+        <ol>
+          <li>Open the coin's page and follow its block link to the explorer.</li>
+          <li>Open any 4 × 4 square: it spends a P2MR output through the SHRINCS leaf and has an OP_RETURN whose 32 bytes are the coin's Solana mint.</li>
+          <li>Compare the squares' fee rates with the picture: the colour of every square is its own fee rate.</li>
+        </ol>
+
+        <h2 id="not">What it is not</h2>
+        <ul>
+          <li>Not real Bitcoin. SHRINCSnet is a test network (a custom signet). Its coins have no value and it may be reset, and a reset would erase its blocks, paintings included.</li>
+          <li>Not a promise about the coin. pump.fun coins are risky; MINED does not trade, hold or support any coin.</li>
+          <li>Not affiliated with pump.fun, PumpPortal, Blockstream, the SHRINCS authors or the SHRINCSnet operators.</li>
+        </ul>
+
+        <h2 id="credits">Credits</h2>
+        <p>SHRINCS is by Jonas Nick and Mikhail Kudinov of Blockstream Research (<a href="https://github.com/SHRINCS/shrincs-bip" target="_blank" rel="noopener">draft BIP</a>). SHRINCSnet, its explorer and faucet are run by its operators. MINED's signer vendors the SHRINCS, P-521 and P2MR test code from shrincsnet/bitcoin-dev (Bitcoin Core's test framework, MIT) by way of the MIT-licensed <a href="https://github.com/dodo1653/sphinx" target="_blank" rel="noopener">SPHINCS painter</a>, whose write-up of the explorer's layout rules this painter follows.</p>
+      </article>
+    </div>
+  </div>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="/" style="font-size:14px"><span data-mark style="width:22px;height:22px;display:block"></span>MINED</a><p style="margin:14px 0 0;max-width:52ch">SHRINCSnet is a test network: its coins have no value and it may be reset. pump.fun coins are real and risky. Nothing here is financial advice.</p></div>
+    <nav><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a><a href="https://mempool.shrincsnet.com" rel="noopener" target="_blank">Explorer ↗</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/plan.js?v=3"></script>
+<script src="/assets/js/core.js?v=3"></script>
+<script src="/assets/js/docs.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MINED</title>
+<meta name="description" content="Launch a coin. Get it mined into Bitcoin. Your logo becomes 441 post-quantum transactions in its own SHRINCSnet block.">
+<meta name="theme-color" content="#0B0A09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="MINED">
+<meta property="og:description" content="Launch a coin. Get it mined into Bitcoin. Your logo becomes 441 post-quantum transactions in its own SHRINCSnet block.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/mined.css?v=3">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MINED home"><span data-mark></span>MINED</a>
+    <nav class="links" aria-label="Main"><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a></nav>
+    <div class="navr"><span class="chip" data-live-chip><span class="pulse off"></span>SHRINCSnet</span><a class="btn pri sm" href="/launch"><span class="shine"></span>Launch a coin</a><button class="burger" aria-label="Menu" aria-expanded="false"><i></i></button></div>
+  </div>
+  <div class="sheet"><a href="/launch">Launch <span class="or">→</span></a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a><span class="chip" data-live-chip><span class="pulse off"></span>SHRINCSnet</span><a class="btn pri" href="/launch">Launch a coin</a></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="dots"></div><div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <div class="kick rv"><span class="tag">SHRINCSnet</span>post-quantum Bitcoin, live</div>
+      <h1 class="split"><span class="l1">Launch a coin.</span><br><span class="l2">Get it mined into Bitcoin.</span></h1>
+      <p class="lead rv d2">Your logo becomes <b>441 post-quantum transactions</b> in its own SHRINCSnet block.</p>
+      <div class="ctas rv d3"><a class="btn pri" href="/launch"><span class="shine"></span>Launch a coin <span class="arr">→</span></a><a class="btn sec" href="#painting">Watch a block get painted</a></div>
+      <div class="facts rv d4">
+        <div class="fact"><b data-count="441">441</b><span>pixels · 21 × 21</span></div>
+        <div class="fact"><b data-count="608">608</b><span>SHRINCS-signed txs</span></div>
+        <div class="fact"><b>1</b><span>block of its own</span></div>
+      </div>
+    </div>
+    <div class="stage rv d1" aria-hidden="true"><canvas id="hero"></canvas><div class="cap" id="heroCap">painting row <b>1</b> of 21</div></div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Latest SHRINCSnet blocks"><div class="track" id="ticker"><span class="it"><span class="sq"></span>Reading SHRINCSnet…</span></div></div>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <p class="eyebrow"><b>01</b> How it works</p>
+    <h2 class="split">From a logo to a block<br>in four moves.</h2>
+    <p class="lead rv">You launch on pump.fun from your own wallet. MINED takes the logo and draws it into a Bitcoin block on SHRINCSnet, square by square, with a post-quantum signature behind every square.</p>
+    <div class="steps">
+      <article class="step rv"><div class="art"><canvas data-step="1"></canvas></div><div class="tx"><span class="n">01 · DRAW</span><h3>Your logo, 21 × 21</h3><p>Upload a logo. It becomes 441 squares in the explorer's own colours. Touch up any pixel before you launch.</p></div></article>
+      <article class="step rv d1"><div class="art"><canvas data-step="2"></canvas></div><div class="tx"><span class="n">02 · LAUNCH</span><h3>A real pump.fun coin</h3><p>One transaction in your wallet creates the coin on pump.fun. You are the creator. No custody, no middle wallet.</p></div></article>
+      <article class="step rv d2"><div class="art"><canvas data-step="3"></canvas></div><div class="tx"><span class="n">03 · SIGN</span><h3>608 SHRINCS signatures</h3><p>Each pixel is a 5,777-byte stateless SHRINCS signature. Its fee rate is its colour. Each row is one chain.</p></div></article>
+      <article class="step rv d3"><div class="art"><canvas data-step="4"></canvas></div><div class="tx"><span class="n">04 · MINE</span><h3>Its own block</h3><p>All rows go out right after a block. The next block draws your logo on the explorer, bottom row first.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="painting">
+  <div class="wrap">
+    <p class="eyebrow"><b>02</b> The painting</p>
+    <h2 class="split">Every square is a transaction.<br><span class="or">Every colour is a fee rate.</span></h2>
+    <p class="lead rv">This is the explorer's own layout: 86 units wide, first fit, rows grow upward. Press play and watch one coin's 609 transactions land in block order. Hover any square.</p>
+    <div class="replay">
+      <div class="rv">
+        <div class="screen">
+          <div class="bar"><i></i><i></i><i></i>mempool.shrincsnet.com · block view<span id="rpCount">0 / 609</span></div>
+          <canvas id="replay" aria-label="A block being painted"></canvas>
+          <div class="ctrl"><button class="btn sec" id="rpPlay" aria-label="Pause">❚❚</button><input type="range" id="rpSeek" min="0" max="609" value="0" aria-label="Transactions placed"></div>
+        </div>
+      </div>
+      <div class="rv d1">
+        <div class="readout" id="rpRead">Transaction <b>—</b></div>
+        <div class="legend">
+          <div class="lg" data-kind="coinbase"><span class="ic"><i style="width:10px;height:10px;background:#007d3d"></i></span><div><h4>Coinbase</h4><p>The miner's own transaction, always first. It takes the bottom-left cell.</p></div></div>
+          <div class="lg" data-kind="pixel"><span class="ic"><i style="width:28px;height:28px;background:#bb7d11"></i></span><div><h4>Pixel · 1,604.5 vB · 4 × 4</h4><p>A stateless SHRINCS spend with your coin's mint in an OP_RETURN. Its fee rate picks its colour.</p></div></div>
+          <div class="lg" data-kind="lead"><span class="ic"><i style="width:10px;height:10px;background:#007d3d"></i></span><div><h4>Lead · 262.25 vB · 1 × 1</h4><p>Opens each band at the left edge, so every row lines up with the bottom one.</p></div></div>
+          <div class="lg" data-kind="filler"><span class="ic"><i style="width:10px;height:10px;background:#007d3d"></i></span><div><h4>Filler · 262.25 vB · 1 × 1</h4><p>Closes the band's side columns, so the next row starts clean.</p></div></div>
+          <div class="lg" data-kind="child"><span class="ic"><i style="width:10px;height:10px;background:#b61951"></i></span><div><h4>Child · 1 × 1</h4><p>Pays the lift that makes the whole row one chunk at its row rate, so rows land in order.</p></div></div>
+        </div>
+        <div class="pick" id="rpPick" aria-label="Pick a logo"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="live">
+  <div class="wrap">
+    <p class="eyebrow"><b>03</b> Live from SHRINCSnet</p>
+    <h2 class="split">A new block every 150 seconds.</h2>
+    <p class="lead rv">These are the latest real blocks, drawn exactly like the explorer draws them. Painted blocks show up as pictures.</p>
+    <div class="live">
+      <div class="clock rv" id="clock">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,240,220,.08)" stroke-width="10"/><circle id="ring" cx="100" cy="100" r="88" fill="none" stroke="#F7931A" stroke-width="10" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553" transform="rotate(-90 100 100)"/></svg>
+        <div class="t" id="clockT">—<small>next block</small></div>
+        <div class="h" id="clockH">Reading the chain…</div>
+      </div>
+      <div class="blocks" id="blocks"><div class="ph">Reading SHRINCSnet…</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="coins">
+  <div class="wrap">
+    <p class="eyebrow"><b>04</b> Mined coins</p>
+    <div class="grid2" style="align-items:end"><h2 class="split">Every coin gets<br>its own block.</h2><p class="lead rv" style="margin:0">Each coin launched here is queued for the painter. When its block is mined, its page links straight to it on the explorer.</p></div>
+    <div class="coins" id="coinList"></div>
+  </div>
+</section>
+
+<section class="band" id="pq">
+  <div class="wrap">
+    <p class="eyebrow"><b>05</b> Post-quantum, for real</p>
+    <h2 class="split">Signed with SHRINCS.<br><span class="or">Only SHA-256 inside.</span></h2>
+    <p class="lead rv">SHRINCS is a hash-based signature scheme from Blockstream Research, proposed for Bitcoin as a draft BIP. SHRINCSnet runs it today on a public test network with P2MR outputs.</p>
+    <div class="pq">
+      <div class="card rv"><canvas data-pq="1"></canvas><div class="big">5,777<small>bytes</small></div><h3>Stateless signature</h3><p>The pixels use SHRINCS's stateless fallback, the heavy signature a wallet can always make. It is what makes each pixel a 4 × 4 square.</p></div>
+      <div class="card rv d1"><canvas data-pq="2"></canvas><div class="big">8<small>leaves / row</small></div><h3>Stateful signatures</h3><p>The small frame transactions use a row key's stateful leaves, each used once, in a fixed order.</p></div>
+      <div class="card rv d2"><canvas data-pq="3"></canvas><div class="big">P2MR<small>outputs</small></div><h3>No elliptic-curve key path</h3><p>Every painter wallet is a Pay-to-Merkle-Root output: a SHRINCS leaf and a P-521 leaf, and no secp256k1 key to spend with.</p></div>
+    </div>
+    <div class="tree rv"><svg id="tree" viewBox="0 0 1000 220" role="img" aria-label="A hash tree signing a pixel"></svg></div>
+  </div>
+</section>
+
+<section class="band" id="numbers">
+  <div class="wrap">
+    <p class="eyebrow"><b>06</b> One coin, in numbers</p>
+    <h2 class="split">What a painting is made of.</h2>
+    <div class="nums rv">
+      <div class="num"><b data-count="441">441</b><span>pixel transactions</span></div>
+      <div class="num"><b data-count="167">167</b><span>frame transactions</span></div>
+      <div class="num"><b data-count="751">751</b><span>kvB in one block</span></div>
+      <div class="num"><b data-count="21">21</b><span>chains, one per row</span></div>
+      <div class="num"><b data-count="150">150</b><span>seconds per block</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <p class="eyebrow"><b>07</b> Questions</p>
+    <h2 class="split">Straight answers.</h2>
+    <div class="faq" id="faqList">
+      <div class="q"><button aria-expanded="false">Is this real Bitcoin?<i></i></button><div class="a"><div><p>No. SHRINCSnet is a public Bitcoin test network (a custom signet) that runs the SHRINCS and P2MR proposals. Its coins have no value and the network may be reset. The pump.fun coin you launch is real and lives on Solana mainnet.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Who pays for the painting?<i></i></button><div class="a"><div><p>The painter pays in SHRINCSnet test coins, which come free from the network's public faucet. A painting costs about 0.25 to 0.45 test BTC in fees, depending on the colours. You pay only the normal pump.fun launch and your dev buy, in SOL.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">How long until my coin is mined?<i></i></button><div class="a"><div><p>Usually two to four blocks, five to ten minutes. The painter funds the 21 row wallets, waits one block for that to confirm, then sends every row right after the next block. Coins are painted one block at a time, in launch order.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Can another painting mix into my block?<i></i></button><div class="a"><div><p>Rarely. The painter waits for an empty mempool and pays row rates above the other painters seen on SHRINCSnet. If something still lands in between, your coin page shows the real block as it is and says so.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Why does my logo come out green and orange?<i></i></button><div class="a"><div><p>The explorer colours a square only by its fee rate, from dark green (under 1 sat/vB) through gold and orange up to magenta. MINED tones turns your background into the cheapest green and your logo into warm tones. You can switch to exact colours, which costs more test coins.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Where are the painter's keys?<i></i></button><div class="a"><div><p>On the server only, derived from a secret seed. Every row gets its own key; its stateful leaves are used once, in a fixed order. The painter only ever holds test coins.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="split">Launch a coin.<br><span class="or">Get it mined.</span></h2>
+    <div class="ctas rv" style="margin-top:40px"><a class="btn pri" href="/launch"><span class="shine"></span>Launch a coin <span class="arr">→</span></a><a class="btn sec" href="/docs">Read how it works</a></div>
+  </div>
+  <div class="mq" aria-hidden="true"><div class="track"><span>Launch a coin</span><span>Get it mined into Bitcoin</span><span>441 pixels</span><span>One block</span><span>Launch a coin</span><span>Get it mined into Bitcoin</span><span>441 pixels</span><span>One block</span></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="/" style="font-size:14px"><span data-mark style="width:22px;height:22px;display:block"></span>MINED</a><p style="margin:14px 0 0;max-width:52ch">SHRINCSnet is a test network: its coins have no value and it may be reset. pump.fun coins are real and risky. Nothing here is financial advice.</p></div>
+    <nav><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a><a href="https://mempool.shrincsnet.com" rel="noopener" target="_blank">Explorer ↗</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/plan.js?v=3"></script>
+<script src="/assets/js/core.js?v=3"></script>
+<script src="/assets/js/home.js?v=3"></script>
+</body>
+</html>

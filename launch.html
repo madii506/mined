@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MINED</title>
+<meta name="description" content="Launch a pump.fun coin and get its logo mined into its own SHRINCSnet block.">
+<meta name="theme-color" content="#0B0A09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="MINED">
+<meta property="og:description" content="Launch a pump.fun coin and get its logo mined into its own SHRINCSnet block.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/mined.css?v=3">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MINED home"><span data-mark></span>MINED</a>
+    <nav class="links" aria-label="Main"><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a></nav>
+    <div class="navr"><span class="chip" data-live-chip><span class="pulse off"></span>SHRINCSnet</span><a class="btn pri sm" href="/launch"><span class="shine"></span>Launch a coin</a><button class="burger" aria-label="Menu" aria-expanded="false"><i></i></button></div>
+  </div>
+  <div class="sheet"><a href="/launch">Launch <span class="or">→</span></a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a><span class="chip" data-live-chip><span class="pulse off"></span>SHRINCSnet</span><a class="btn pri" href="/launch">Launch a coin</a></div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <p class="eyebrow"><b>LAUNCH</b> pump.fun · mined into SHRINCSnet</p>
+    <h1 class="ph1 split">Launch a coin.<br><span class="or">We mine its logo.</span></h1>
+    <p class="lead rv">Draw the logo, name the coin, sign one transaction. Your coin goes live on pump.fun and its logo is queued to be painted into its own SHRINCSnet block.</p>
+
+    <div class="launch">
+      <div>
+        <section class="lstep rv" id="s1">
+          <header><span class="n">1</span><h3>Logo</h3><span class="ok">✓ ready</span></header>
+          <p class="note">PNG, JPG, WebP or SVG. It becomes 21 × 21 squares; transparent areas turn into the background.</p>
+          <label class="drop" id="drop"><span class="thumb" id="thumb">＋</span><span><b>Drop your logo here</b><span>or click to choose a file</span></span><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" aria-label="Choose a logo"></label>
+          <div class="opts"><div class="seg" role="tablist" aria-label="Colours"><button class="on" data-mode="tones">MINED tones</button><button data-mode="exact">Exact colours</button></div><span class="note" id="modeNote">Background turns dark green, the logo turns warm. Cheapest to mine.</span></div>
+        </section>
+
+        <section class="lstep rv" id="s2">
+          <header><span class="n">2</span><h3>Coin details</h3><span class="ok">✓ ready</span></header>
+          <div class="row2">
+            <div class="field"><label for="name">Name <i>up to 32</i></label><input class="in" id="name" maxlength="32" placeholder="Mined Cat" autocomplete="off"></div>
+            <div class="field"><label for="sym">Ticker <i>up to 10</i></label><input class="in mono" id="sym" maxlength="10" placeholder="MCAT" autocomplete="off" style="text-transform:uppercase"></div>
+          </div>
+          <div class="field"><label for="desc">Description <i>optional</i></label><textarea class="in" id="desc" maxlength="600" placeholder="What is it?"></textarea></div>
+          <div class="row2">
+            <div class="field"><label for="x">X link <i>optional</i></label><input class="in" id="x" placeholder="https://x.com/…" inputmode="url"></div>
+            <div class="field"><label for="web">Website <i>optional</i></label><input class="in" id="web" placeholder="https://…" inputmode="url"></div>
+          </div>
+          <div class="field"><label for="tg">Telegram <i>optional</i></label><input class="in" id="tg" placeholder="https://t.me/…" inputmode="url"></div>
+        </section>
+
+        <section class="lstep rv" id="s3">
+          <header><span class="n">3</span><h3>Dev buy</h3><span class="ok">✓ set</span></header>
+          <p class="note">The first buy, made in the same transaction as the launch. 0 is allowed.</p>
+          <div class="row2">
+            <div class="field"><label for="buy">Amount <i>SOL</i></label><input class="in mono" id="buy" type="number" min="0" max="25" step="0.01" value="0.1"></div>
+            <div class="field"><label for="slip">Slippage <i>%</i></label><input class="in mono" id="slip" type="number" min="1" max="50" step="1" value="10"></div>
+          </div>
+        </section>
+
+        <section class="lstep rv" id="s4">
+          <header><span class="n">4</span><h3>Sign and launch</h3><span class="ok">✓ launched</span></header>
+          <div class="wallet" id="wallet"><div class="who"><b>No wallet connected</b><span>Phantom, Solflare, Backpack and other Solana wallets</span></div><button class="btn sec sm" id="connect">Connect</button></div>
+          <div class="ctas" style="margin-top:16px"><button class="btn pri" id="go" disabled><span class="shine"></span>Launch and mine <span class="arr">→</span></button></div>
+          <p class="note err" id="goErr" hidden></p>
+          <div class="prog" id="prog" hidden>
+            <div class="p" data-p="prep"><i></i><div>Preparing the launch<small></small></div></div>
+            <div class="p" data-p="sign"><i></i><div>Sign in your wallet<small></small></div></div>
+            <div class="p" data-p="conf"><i></i><div>Confirming on Solana<small></small></div></div>
+            <div class="p" data-p="queue"><i></i><div>Queued for the painter<small></small></div></div>
+          </div>
+          <p class="note" style="margin-top:16px">You sign one Solana transaction that creates the coin on pump.fun with you as creator. MINED never holds your keys or your SOL. The painting itself runs on SHRINCSnet test coins, at no cost to you.</p>
+        </section>
+      </div>
+
+      <aside class="side rv d1">
+        <div class="tabs" role="tablist"><button class="on" data-tab="px">Pixel editor</button><button data-tab="blk">In the block</button></div>
+        <div class="editor" id="edWrap">
+          <canvas id="ed" aria-label="21 by 21 pixel editor"></canvas>
+          <canvas id="blk" hidden aria-label="Block preview"></canvas>
+          <div class="empty-ed" id="edEmpty">Add a logo to see it<br>as 441 explorer squares.</div>
+        </div>
+        <div class="swatches" id="swatches"></div>
+        <div class="tools"><button class="btn sec sm" id="undo">Undo</button><button class="btn sec sm" id="reset">Reset to logo</button><button class="btn sec sm" id="fill">Fill background</button></div>
+        <div class="cost">
+          <div><b id="cCost">—</b><span>test BTC to paint</span></div>
+          <div><b id="cTx">608</b><span>transactions</span></div>
+          <div><b id="cRate">—</b><span>row rate sat/vB</span></div>
+        </div>
+        <p class="note" style="margin-top:12px">The painter pays this from free SHRINCSnet faucet coins. Bright colours at the start of a row cost more: every row's rate must beat its most expensive start.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="/" style="font-size:14px"><span data-mark style="width:22px;height:22px;display:block"></span>MINED</a><p style="margin:14px 0 0;max-width:52ch">SHRINCSnet is a test network: its coins have no value and it may be reset. pump.fun coins are real and risky. Nothing here is financial advice.</p></div>
+    <nav><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/docs">Docs</a><a href="https://mempool.shrincsnet.com" rel="noopener" target="_blank">Explorer ↗</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/plan.js?v=3"></script>
+<script src="/assets/js/core.js?v=3"></script>
+<script src="/assets/js/nacl.min.js?v=3"></script>
+<script src="/assets/js/wallet.js?v=3"></script>
+<script src="/assets/js/launch.js?v=3"></script>
+</body>
+</html>

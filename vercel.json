@@ -1,0 +1,24 @@
+{
+  "cleanUrls": true,
+  "functions": {
+    "api/mined.js": { "maxDuration": 300 },
+    "api/sign.py": { "maxDuration": 300, "excludeFiles": "{assets/**,*.html,*.png,*.ico,*.svg,dev/**,node_modules/**}" }
+  },
+  "crons": [
+    { "path": "/api/tick", "schedule": "* * * * *" }
+  ],
+  "rewrites": [
+    { "source": "/api/tick", "destination": "/api/mined?a=tick" },
+    { "source": "/api/meta/:m", "destination": "/api/mined?a=meta&m=:m" },
+    { "source": "/api/img/:m", "destination": "/api/mined?a=img&m=:m" },
+    { "source": "/coin/:m", "destination": "/coin" }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=300" } ] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+    ] }
+  ]
+}
