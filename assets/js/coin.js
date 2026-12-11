@@ -14,7 +14,7 @@
     var at = { queued: 1, funding: 2, funded: 3, broadcast: 4, mined: 5, failed: -1, launching: 0 }[c.status];
     function cls(i) { if (c.status === 'failed') return i <= 1 ? 'ok' : ''; return i < at ? 'ok' : i === at ? (at === 5 ? 'ok' : 'run') : ''; }
     var rows = [
-      ['Launched on pump.fun', c.sig ? '<a target="_blank" rel="noopener" href="https://solscan.io/tx/' + c.sig + '">' + M.short(c.sig, 8, 8) + ' ↗</a> · ' + M.ago(c.launchedAt) : 'waiting for Solana'],
+      ['Launched on the launchpad', c.sig ? '<a target="_blank" rel="noopener" href="https://solscan.io/tx/' + c.sig + '">' + M.short(c.sig, 8, 8) + ' ↗</a> · ' + M.ago(c.launchedAt) : 'waiting for Solana'],
       ['In the painter queue', c.queuedAt ? 'queued ' + M.ago(c.queuedAt) : '—'],
       ['Test coins for the painter', j.claim && j.claim.txid ? 'faucet <a target="_blank" rel="noopener" href="' + ex + '/tx/' + j.claim.txid + '">' + M.short(j.claim.txid, 8, 8) + ' ↗</a>' : (at > 2 ? 'the painter wallet had enough' : 'when the painter wallet runs low, it asks the faucet')],
       ['21 row wallets funded', j.fund ? '<a target="_blank" rel="noopener" href="' + ex + '/tx/' + j.fund.txid + '">' + M.short(j.fund.txid, 8, 8) + ' ↗</a>' + (j.plan ? ' · ' + M.sbtc(j.plan.totalSats, 4) + ' sBTC' : '') : '—'],
@@ -27,14 +27,14 @@
   function render(c) {
     var j = c.job || {}, live = /queued|funding|funded|broadcast/.test(c.status);
     var links = '<a class="pill copy" id="ca" title="Copy the mint">' + M.short(c.mint, 6, 6) + ' ⧉</a>' +
-      '<a class="pill" target="_blank" rel="noopener" href="https://pump.fun/coin/' + c.mint + '">pump.fun ↗</a>' +
+      '<a class="pill" target="_blank" rel="noopener" href="https://pump.fun/coin/' + c.mint + '">trade ↗</a>' +
       '<a class="pill" target="_blank" rel="noopener" href="https://dexscreener.com/solana/' + c.mint + '">chart ↗</a>' +
       (c.twitter ? '<a class="pill" target="_blank" rel="noopener" href="' + M.esc(c.twitter) + '">X ↗</a>' : '') +
       (c.website ? '<a class="pill" target="_blank" rel="noopener" href="' + M.esc(c.website) + '">site ↗</a>' : '') +
       (c.telegram ? '<a class="pill" target="_blank" rel="noopener" href="' + M.esc(c.telegram) + '">telegram ↗</a>' : '');
     root.innerHTML =
       '<div class="chead"><div class="lg2" style="background-image:url(' + M.esc(c.image || '') + ')"></div><div><p class="eyebrow" style="margin:0 0 10px"><b>$' + M.esc(c.symbol) + '</b> ' + M.esc(c.statusText || c.status) + '</p><h1>' + M.esc(c.name) + '</h1><div class="sub">' + links + '</div></div>' +
-      '<div class="acts"><a class="btn pri" target="_blank" rel="noopener" href="https://pump.fun/coin/' + c.mint + '"><span class="shine"></span>Trade on pump.fun</a></div></div>' +
+      '<div class="acts"><a class="btn pri" target="_blank" rel="noopener" href="https://pump.fun/coin/' + c.mint + '"><span class="shine"></span>Trade it</a></div></div>' +
       (c.description ? '<p class="lead" style="margin-top:22px">' + M.esc(c.description) + '</p>' : '') +
       '<div class="cbody"><div><div class="screen"><div class="bar"><i></i><i></i><i></i><span id="bTitle" style="margin-left:0">' + (j.mined ? 'block #' + M.fmt(j.mined.height) + ' · as the explorer draws it' : 'the planned block · ' + (live ? 'painting soon' : 'preview')) + '</span><span id="bCount"></span></div><canvas id="cblk"></canvas></div>' +
       '<div class="ctrl"><div class="readout" id="bRead">' + (j.mined ? 'Hover a square to see its transaction.' : 'This is how the block will look once it is mined.') + '</div></div></div>' +

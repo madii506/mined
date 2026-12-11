@@ -1,5 +1,5 @@
 /* MINED wallet: Wallet Standard discovery (Phantom, Solflare, Backpack, ...), a picker, connect, sign.
-   Your keys never leave your wallet; MINED only asks it to sign the pump.fun launch. */
+   Your keys never leave your wallet; MINED only asks it to sign the launch. */
 (function () {
   'use strict';
   var LS = 'mined:wallet', found = new Map(), subs = [];

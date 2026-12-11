@@ -150,7 +150,7 @@
     var nSig = u8[0], off = 1; if (nSig & 0x80) throw new Error('Unexpected transaction layout');
     var msg = u8.subarray(off + 64 * nSig), k = keysOf(msg), mint = MW.b58(kp.publicKey);
     if (k.keys[0] !== MW.address) throw new Error('The launch is not paid by your wallet; stopped.');
-    if (k.keys.indexOf(PUMP) < 0) throw new Error('The launch does not call pump.fun; stopped.');
+    if (k.keys.indexOf(PUMP) < 0) throw new Error('The launch does not call the launch program; stopped.');
     var i = k.keys.indexOf(mint); if (i < 0 || i >= k.nReq) throw new Error('The launch does not create the new mint; stopped.');
     u8.set(nacl.sign.detached(msg, kp.secretKey), off + 64 * i);
     return u8;

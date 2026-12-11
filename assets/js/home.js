@@ -107,7 +107,7 @@
           var cw = Math.min(W * 0.8, 260), ch = 132, cx = (W - cw) / 2, cy = (H - ch) / 2, k2 = e / 6000;
           ctx.fillStyle = '#1C1916'; roundRect(ctx, cx, cy, cw, ch, 12); ctx.fill();
           ctx.strokeStyle = 'rgba(255,240,220,.12)'; ctx.stroke();
-          ctx.fillStyle = '#F5EFE6'; ctx.font = '600 13px Geist, sans-serif'; ctx.fillText('Create coin on pump.fun', cx + 16, cy + 28);
+          ctx.fillStyle = '#F5EFE6'; ctx.font = '600 13px Geist, sans-serif'; ctx.fillText('Create coin on the launchpad', cx + 16, cy + 28);
           ctx.fillStyle = '#8f877c'; ctx.font = '500 11px GeistMono, monospace'; ctx.fillText('creator · your wallet', cx + 16, cy + 48); ctx.fillText('mint · new keypair', cx + 16, cy + 64);
           var bx = cx + 16, bw = cw - 32, byy = cy + ch - 44;
           var pressed = k2 > 0.38, done = k2 > 0.62;
