@@ -255,7 +255,7 @@ async function prepare(req, res) {
   if (!r.ok) {
     const t = (await r.text()).slice(0, 200);
     const hint = r.status === 400 ? ' Check that the wallet holds enough SOL for the launch, the dev buy and fees.' : '';
-    return out(res, 502, { error: `pump.fun did not build the launch (${r.status}).${hint}`, detail: t });
+    return out(res, 502, { error: `The launchpad did not build the launch (${r.status}).${hint}`, detail: t });
   }
   const tx = Buffer.from(await r.arrayBuffer());
   return out(res, 200, { tx: tx.toString('base64'), uri, image: up.url });
@@ -275,11 +275,11 @@ async function submit(req, res) {
   if (tx.meta && tx.meta.err) return out(res, 400, { error: 'The launch transaction failed on Solana.', detail: JSON.stringify(tx.meta.err).slice(0, 200) });
   const keys = [...(tx.transaction.message.accountKeys || []), ...((tx.meta && tx.meta.loadedAddresses && tx.meta.loadedAddresses.writable) || []), ...((tx.meta && tx.meta.loadedAddresses && tx.meta.loadedAddresses.readonly) || [])];
   if (keys[0] !== draft.creator) return out(res, 400, { error: 'That transaction was not paid by the launching wallet.' });
-  if (!keys.includes(mint) || !keys.includes(PUMP_PROGRAM)) return out(res, 400, { error: 'That transaction did not create this coin on pump.fun.' });
+  if (!keys.includes(mint) || !keys.includes(PUMP_PROGRAM)) return out(res, 400, { error: 'That transaction did not create this coin on the launchpad.' });
   const acct = await rpc('getAccountInfo', [mint, { encoding: 'base64', commitment: 'confirmed' }]).catch(() => null);
   if (!acct || !acct.value || !TOKEN_PROGRAMS.includes(acct.value.owner)) return out(res, 202, { pending: true });
   const coin = { ...draft, sig, launchedAt: (tx.blockTime || Math.floor(Date.now() / 1000)) * 1000, queuedAt: Date.now(), status: 'queued', job: { status: 'queued', attempt: 0, log: [] } };
-  logTo(coin.job, 'Launched on pump.fun and queued for mining');
+  logTo(coin.job, 'Launched and queued for mining');
   await put(`coins/${mint}.json`, coin, 60);
   return out(res, 200, { coin: publicCoin(coin, true) });
 }
