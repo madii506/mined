@@ -1,0 +1,47 @@
+<main class="page">
+  <div class="wrap">
+    <p class="eyebrow"><b>PAINTER</b> the wallet that mines every logo</p>
+    <div class="grid2" style="align-items:end"><h1 class="ph1 split">The painter.<br><span class="or">Fuel it for free.</span></h1><p class="lead rv" style="margin:0">One SHRINCSnet wallet pays for every painting. It runs on free test coins from the public faucet, and anyone can send it more.</p></div>
+
+    <section class="pflow rv" aria-label="How test coins flow">
+      <svg id="flow" viewBox="0 0 1000 170" role="img" aria-label="Faucet to painter wallet to 21 row wallets to one block"></svg>
+    </section>
+
+    <div class="pgrid">
+      <div class="panel rv" style="padding:24px">
+        <p class="eyebrow" style="margin-bottom:18px"><b>STATUS</b> live</p>
+        <div class="pstat" id="pstat">
+          <div><span>Painter</span><b id="pOn">—</b></div>
+          <div><span>Wallet</span><b id="pAddr" class="mono">—</b></div>
+          <div><span>Balance</span><b id="pBal">—</b></div>
+          <div><span>Waiting to confirm</span><b id="pPend">—</b></div>
+          <div><span>Coins in the queue</span><b id="pQueue">—</b></div>
+          <div><span>Last faucet request</span><b id="pClaim">—</b></div>
+          <div><span>Next SHRINCSnet block</span><b id="pNext">—</b></div>
+        </div>
+        <div class="ctas" style="margin-top:22px"><button class="btn sec sm" id="pCopy" disabled>Copy address</button><a class="btn sec sm" id="pEx" target="_blank" rel="noopener" href="https://mempool.shrincsnet.com">Open in explorer ↗</a></div>
+      </div>
+      <div class="panel rv d1" style="padding:24px">
+        <p class="eyebrow" style="margin-bottom:18px"><b>FUEL IT</b> free test coins</p>
+        <ol class="fuel">
+          <li><b>Copy the painter's address.</b><span>It is a P2MR address on SHRINCSnet, starting with tb1z.</span></li>
+          <li><b>Open the SHRINCSnet faucet.</b><span>A public faucet for test coins with no value. It asks your browser to solve a short proof of work.</span></li>
+          <li><b>Paste it and send up to 1 test BTC.</b><span>One painting costs about 0.25 to 0.45. The faucet allows one request every 15 minutes.</span></li>
+        </ol>
+        <div class="ctas" style="margin-top:20px"><button class="btn pri" id="fCopy" disabled><span class="shine"></span>Copy address</button><a class="btn sec" href="https://faucet.shrincsnet.com" target="_blank" rel="noopener">Open the faucet ↗</a></div>
+        <p class="note" style="margin-top:14px">The painter also asks the faucet on its own when it runs low. Test coins have no value; nothing here costs real money.</p>
+      </div>
+    </div>
+
+    <div class="pgrid" style="margin-top:16px">
+      <div class="panel rv" style="padding:24px">
+        <p class="eyebrow" style="margin-bottom:14px"><b>QUEUE</b> painted in launch order</p>
+        <div id="pq"><div class="ph">Loading…</div></div>
+      </div>
+      <div class="panel rv d1" style="padding:24px">
+        <p class="eyebrow" style="margin-bottom:14px"><b>RECENTLY MINED</b></p>
+        <div id="pm"><div class="ph">Loading…</div></div>
+      </div>
+    </div>
+  </div>
+</main>
