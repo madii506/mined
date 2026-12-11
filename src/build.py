@@ -2,6 +2,7 @@
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = '4'
+SITE = 'https://mined-nine.vercel.app'
 DESC = 'Launch a coin. Get it mined into Bitcoin. Your logo becomes 441 post-quantum transactions in its own SHRINCSnet block.'
 
 def head(title, desc):
@@ -19,9 +20,10 @@ def head(title, desc):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="/og.png">
+<meta property="og:image" content="{SITE}/og.png">
+<meta property="og:url" content="{SITE}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="/og.png">
+<meta name="twitter:image" content="{SITE}/og.png">
 <link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/mined.css?v={V}">
 </head>
@@ -46,7 +48,7 @@ def head(title, desc):
 FOOT = '''
 <footer class="foot">
   <div class="wrap">
-    <div><a class="brand" href="/" style="font-size:14px"><span data-mark style="width:22px;height:22px;display:block"></span>MINED</a><p style="margin:14px 0 0;max-width:52ch">SHRINCSnet is a test network: its coins have no value and it may be reset. pump.fun coins are real and risky. Nothing here is financial advice.</p></div>
+    <div><a class="brand" href="/" style="font-size:14px"><span data-mark style="width:22px;height:22px;display:block"></span>MINED</a><p style="margin:14px 0 0;max-width:52ch">SHRINCSnet is a test network: its coins have no value and it may be reset. Launched coins are real and risky. Nothing here is financial advice.</p></div>
     <nav><a href="/#how">How it works</a><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/blocks">Blocks</a><a href="/painter">Painter</a><a href="/docs">Docs</a><a href="https://mempool.shrincsnet.com" rel="noopener" target="_blank">Explorer ↗</a><a href="https://faucet.shrincsnet.com" rel="noopener" target="_blank">Faucet ↗</a><a href="https://github.com/madii506/mined" rel="noopener" target="_blank">Code ↗</a></nav>
   </div>
   <div class="wrap"><canvas class="footmark" aria-hidden="true"></canvas></div>
@@ -59,7 +61,7 @@ def scripts(names):
 
 PAGES = [
     ('index.html', 'home.html', 'MINED', DESC, ['plan', 'core', 'home']),
-    ('launch.html', 'launch.html', 'MINED', 'Launch a pump.fun coin and get its logo mined into its own SHRINCSnet block.', ['plan', 'core', 'nacl.min', 'wallet', 'launch']),
+    ('launch.html', 'launch.html', 'MINED', 'Launch a coin and get its logo mined into its own SHRINCSnet block.', ['plan', 'core', 'nacl.min', 'wallet', 'launch']),
     ('coin.html', 'coin.html', 'MINED', 'A coin launched on MINED and the SHRINCSnet block its logo was mined into.', ['plan', 'core', 'coin']),
     ('coins.html', 'coins.html', 'MINED', 'Every coin launched on MINED and the block it was mined into.', ['plan', 'core', 'coins']),
     ('blocks.html', 'blocks.html', 'MINED', 'SHRINCSnet, live: every block drawn exactly like the explorer draws it.', ['plan', 'core', 'blocks']),
